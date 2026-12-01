@@ -1,0 +1,79 @@
+/* ==========================================================================
+   ÁREA DO INSTRUTOR (instrutor.html)
+   ========================================================================== */
+
+.inst-workout-summary-box {
+  margin-bottom: 0.35rem;
+}
+
+/* Card de aluno: linha principal (avatar + dados + status) e rodapé com ação */
+.inst-student-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.inst-student-card .card-row-main {
+  align-items: flex-start;
+}
+
+.inst-student-card .card-title {
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+  font-weight: 700;
+}
+
+.inst-student-card .card-meta {
+  white-space: normal;
+}
+
+.inst-student-card .status-badge {
+  flex-shrink: 0;
+}
+
+.inst-student-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.btn-view-workout {
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  border-radius: 0.5rem;
+  background: var(--red);
+  color: #121313;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.15s;
+}
+
+.btn-view-workout:hover {
+  background: var(--red-hover);
+  transform: translateY(-1px);
+}
+
+.btn-view-workout:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+@media (max-width: 26rem) {
+  .inst-student-card-footer {
+    justify-content: stretch;
+  }
+
+  .btn-view-workout {
+    width: 100%;
+  }
+}

@@ -509,9 +509,12 @@ function addMonthsToDateBR(dateStr, monthsToAdd) {
 }
 
 function escapeHTML(str) {
-  const span = document.createElement("span");
-  span.textContent = str ?? "";
-  return span.innerHTML;
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 // ==========================================================================
@@ -817,21 +820,23 @@ function renderInstructorPanel() {
       const goal = st.goal || "Hipertrofia & Evolução (Ficha ABC)";
 
       return `
-        <article class="item-card instructor-student-card" data-inst-open-workout="${st.id}">
-          <span class="avatar-circle ${isInactive ? "muted" : ""}" aria-hidden="true">${escapeHTML(initials)}</span>
-          <hgroup class="card-info">
-            <h3 class="card-title">${escapeHTML(st.name)}</h3>
-            <p class="card-sub">${escapeHTML(planName)} • Ficha ${escapeHTML(st.currentSplit || "A")}</p>
-            <p class="card-meta">
-              <span>🎯 ${escapeHTML(goal)}</span>
-            </p>
-          </hgroup>
-          <section class="inst-card-actions">
+        <article class="item-card inst-student-card" data-inst-open-workout="${escapeHTML(st.id)}">
+          <header class="card-row-main">
+            <span class="avatar-circle ${isInactive ? "muted" : ""}" aria-hidden="true">${escapeHTML(initials)}</span>
+            <section class="card-info">
+              <h3 class="card-title" title="${escapeHTML(st.name)}">${escapeHTML(st.name)}</h3>
+              <p class="card-sub">${escapeHTML(planName)} • Ficha ${escapeHTML(st.currentSplit || "A")}</p>
+              <p class="card-meta">
+                <span>🎯 ${escapeHTML(goal)}</span>
+              </p>
+            </section>
             <span class="status-badge ${isInactive ? "danger" : "emerald"}">${isInactive ? "Inativo" : "Presente"}</span>
-            <button type="button" class="btn-card-action view-btn" data-inst-open-workout="${st.id}" title="Ver Ficha de Treino">
-              Ver Treino →
+          </header>
+          <footer class="inst-student-card-footer">
+            <button type="button" class="btn-view-workout" data-inst-open-workout="${escapeHTML(st.id)}" aria-label="Ver ficha de treino de ${escapeHTML(st.name)}">
+              Ver Treino <span aria-hidden="true">→</span>
             </button>
-          </section>
+          </footer>
         </article>
       `;
     })
