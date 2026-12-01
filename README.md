@@ -75,7 +75,13 @@ Atividade-App-Academia/
 ├── instrutor.html             # 4. Painel do Instrutor (Alunos na Academia, Fichas e Perfil)
 ├── admin.html                 # 5. Gestão Administrativa (Dashboard, Alunos, Planos, Matrículas e Perfil)
 ├── portal.html                # 6. Portal Institucional / Landing Page com planos e modalidades
-├── style.css                  # Design System MaxFit Mobile-First em rem/em, temas Dark/Light
+├── css/
+│   ├── base.css               # Design System compartilhado (tokens Dark/Light, reset, sidebar, forms, modais, toast)
+│   ├── login.css              # Estilos exclusivos de index.html e login.html
+│   ├── portal.css             # Estilos exclusivos da Landing Page (portal.html)
+│   ├── aluno.css              # Estilos exclusivos da Área do Aluno
+│   ├── admin.css              # Estilos exclusivos do Painel Admin
+│   └── instrutor.css          # Estilos exclusivos do Painel do Instrutor
 ├── script.js                  # Lógica compartilhada, persistência LocalStorage, rotas e CRUD
 └── README.md                  # Documentação acadêmica e técnica do projeto
 ```
